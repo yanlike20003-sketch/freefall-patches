@@ -1,3 +1,5 @@
+<p align="center"><a href="README.md">中文</a> · <a href="README.en.md">English</a></p>
+
 # freefall-patches
 
 Freefall(app bundle 内捆绑 brain Python 源码)的本地补丁仓库。2026-12-27 由 DSH 会话创建。
