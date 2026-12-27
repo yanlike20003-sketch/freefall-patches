@@ -1,0 +1,19 @@
+# Freefall brain config — oMLX Qwen4 + 全本地语音(DSH 会话 2026-12-27 写入)
+# 规划模型:oMLX 的 Qwen4(Local provider 的 vendor=ollama,base_urls 指向 :8000/oMLX 免 key)
+provider = "ollama:Qwen4-35B-A3B-Uncensored-oQ4h-ngram-mtp"
+# 决策器:无 OpenAI key → 离线启发式
+decider = "local"
+# 语音转写:本地 whisper turbo(与 app 内 Settings > Voice 选择一致)
+stt = "whisper:turbo"
+# 强制中文转写:whisper 自动检测会把中文听成繁体/混听(如「計算機」),锁 zh 更稳
+stt_language = "zh"
+# 确认门:risk 分 ≥0.6 的行要等用户点 Allow,默认只等 2.5s → 无人点即 deny 停任务。
+# confirmations=false 关掉普通确认(密码/签名/支付/退出组合仍问);超时放宽到 30s 留反应时间
+confirmations = false
+risk_timeout_s = 30.0
+
+# 退出/关闭组合键不再弹确认卡(2026-12-27 DSH 补丁:gate.py confirm_closes)
+confirm_closes = false
+
+[base_urls]
+ollama = "http://127.0.0.1:8000/v1"
